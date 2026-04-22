@@ -30,28 +30,36 @@ class PauseMenu(cocos.layer.ColorLayer):
         self.title = cocos.text.Label('游戏暂停',
                                       font_name='SimHei',
                                       font_size=36,
-                                      color=define.MAROON)
+                                      color=define.MAROON,
+                                      anchor_x='center',
+                                      anchor_y='center')
         self.title.position = 200, 300
         self.add(self.title)
         
         self.continue_btn = cocos.text.Label('继续游戏',
                                              font_name='SimHei',
                                              font_size=28,
-                                             color=define.BLACK)
+                                             color=define.BLACK,
+                                             anchor_x='center',
+                                             anchor_y='center')
         self.continue_btn.position = 200, 220
         self.add(self.continue_btn)
         
         self.replay_btn = cocos.text.Label('重新开始',
                                            font_name='SimHei',
                                            font_size=28,
-                                           color=define.BLACK)
+                                           color=define.BLACK,
+                                           anchor_x='center',
+                                           anchor_y='center')
         self.replay_btn.position = 200, 150
         self.add(self.replay_btn)
         
         self.menu_btn = cocos.text.Label('返回主菜单',
                                          font_name='SimHei',
                                          font_size=28,
-                                         color=define.BLACK)
+                                         color=define.BLACK,
+                                         anchor_x='center',
+                                         anchor_y='center')
         self.menu_btn.position = 200, 80
         self.add(self.menu_btn)
 

@@ -234,7 +234,7 @@ class MainMenuLayer(cocos.layer.Layer):
         elif key == 65293 or key == 65421:
             self.buttons[self.selected_index].callback()
         elif key == 65307:
-            self.on_quit()
+            pass
     
     def update_selection(self):
         for i, btn in enumerate(self.buttons):
