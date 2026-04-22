@@ -1,0 +1,9 @@
+{
+  "resolution": [
+    1024,
+    768
+  ],
+  "snake_speed": 180,
+  "enemy_speed": 150,
+  "difficulty": "hard"
+}
