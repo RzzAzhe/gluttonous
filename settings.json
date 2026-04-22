@@ -1,7 +1,7 @@
 {
   "resolution": [
-    1024,
-    768
+    1280,
+    720
   ],
   "snake_speed": 180,
   "enemy_speed": 150,
