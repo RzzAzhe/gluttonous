@@ -24,7 +24,7 @@ class Dot(Sprite):
         if color is None:
             color = random.choice(define.ALL_COLOR)
 
-        super(Dot, self).__init__('circle.png', color=color)
+        super(Dot, self).__init__('circle.png', color=color[:3])
         self.killed = False
         if pos is None:
             self.position = (random.randint(40, define.WIDTH - 40),

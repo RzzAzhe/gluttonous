@@ -4,20 +4,22 @@ from cocos.director import director
 import define
 
 
-class IntroLayer(cocos.layer.ColorLayer):
+class IntroLayer(cocos.layer.Layer):
     is_event_handler = True
     
     def __init__(self):
-        super(IntroLayer, self).__init__(0, 0, 0, 255)
+        super(IntroLayer, self).__init__()
         
         window_size = director.get_window_size()
         center_x = window_size[0] / 2
         center_y = window_size[1] / 2
         
-        title = cocos.text.Label('游戏介绍',
+        title = cocos.text.Label('游戏说明',
                                 font_name='SimHei',
                                 font_size=48,
-                                color=define.GOLD)
+                                color=define.GOLD,
+                                anchor_x='center',
+                                anchor_y='center')
         title.position = (center_x, center_y + 250)
         self.add(title)
         
@@ -30,6 +32,7 @@ class IntroLayer(cocos.layer.ColorLayer):
             '',
             '【操作方式】',
             '  方向键 ↑ ↓ ← → 控制蛇的移动方向',
+            '  ESC 键暂停游戏',
             '',
             '【游戏规则】',
             '  1. 吃掉小光点 +1 分，吃掉大光点 +2 分',
@@ -46,15 +49,19 @@ class IntroLayer(cocos.layer.ColorLayer):
             label = cocos.text.Label(text,
                                     font_name='SimHei',
                                     font_size=20,
-                                    color=define.WHITE)
+                                    color=define.WHITE,
+                                    anchor_x='center',
+                                    anchor_y='center')
             label.position = (center_x, y_pos)
             self.add(label)
-            y_pos -= 35
+            y_pos -= 32
         
         back_button = cocos.text.Label('按任意键返回主菜单',
                                       font_name='SimHei',
                                       font_size=24,
-                                      color=define.SKY_BLUE)
+                                      color=define.SKY_BLUE,
+                                      anchor_x='center',
+                                      anchor_y='center')
         back_button.position = (center_x, center_y - 280)
         self.add(back_button)
     

@@ -14,8 +14,8 @@ class Snake(cocos.cocosnode.CocosNode):
     def __init__(self, is_enemy=False):
         super(Snake, self).__init__()
         self.is_dead = False
-        self.angle = random.randrange(360)  # 目前角度
-        self.angle_dest = self.angle  # 目标角度
+        self.angle = random.randrange(360)
+        self.angle_dest = self.angle
         self.color = random.choice(define.ALL_COLOR)
         self.no = Snake.no
         Snake.no += 1
@@ -26,19 +26,19 @@ class Snake(cocos.cocosnode.CocosNode):
         else:
             self.position = random.randrange(700, 900), random.randrange(350, 450)
         self.is_enemy = is_enemy
-        self.head = Sprite('circle.png', color=self.color)
+        self.head = Sprite('circle.png', color=self.color[:3])
         self.scale = 1.5
         eye = Sprite('circle.png')
         eye.y = 5
         eye.scale = 0.5
-        eyeball = Sprite('circle.png', color=define.BLACK)
+        eyeball = Sprite('circle.png', color=define.BLACK[:3])
         eyeball.scale = 0.5
         eye.add(eyeball)
         self.head.add(eye)
         eye = Sprite('circle.png')
         eye.y = -5
         eye.scale = 0.5
-        eyeball = Sprite('circle.png', color=define.BLACK)
+        eyeball = Sprite('circle.png', color=define.BLACK[:3])
         eyeball.scale = 0.5
         eye.add(eyeball)
         self.head.add(eye)
@@ -55,7 +55,7 @@ class Snake(cocos.cocosnode.CocosNode):
             self.schedule_interval(self.ai, random.random() * 0.1 + 0.05)
 
     def add_body(self):
-        b = Sprite('circle.png', color=self.color)
+        b = Sprite('circle.png', color=self.color[:3])
         b.scale = 1.5
         self.body.append(b)
         if self.x == 0:
@@ -111,13 +111,13 @@ class Snake(cocos.cocosnode.CocosNode):
 
     def update_angle(self, keys):
         x, y = 0, 0
-        if 65361 in keys:  # 左
+        if 65361 in keys:
             x -= 1
-        if 65362 in keys:  # 上
+        if 65362 in keys:
             y += 1
-        if 65363 in keys:  # 右
+        if 65363 in keys:
             x += 1
-        if 65364 in keys:  # 下
+        if 65364 in keys:
             y -= 1
         directs = ((225, 180, 135), (270, None, 90), (315, 0, 45))
         direct = directs[x + 1][y + 1]
