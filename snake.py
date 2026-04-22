@@ -45,9 +45,9 @@ class Snake(cocos.cocosnode.CocosNode):
 
         self.add(self.head)
 
-        self.speed = 150
+        self.speed = define.ENEMY_SPEED
         if not is_enemy:
-            self.speed = 180
+            self.speed = define.SNAKE_SPEED
         self.path = [self.position] * 100
 
         self.schedule(self.update)
