@@ -82,6 +82,10 @@ def GameScene():
     return scene
 
 
+def on_key_press(key, modifiers):
+    if key == pyglet.window.key.ESCAPE:
+        return True
+
 if __name__ == '__main__':
     settings = load_settings()
     apply_settings(settings)
@@ -91,6 +95,8 @@ if __name__ == '__main__':
                   caption="贪吃蛇大作战",
                   audio=False,
                   resizable=False)
+    
+    director.window.push_handlers(on_key_press)
     
     from menu import MainMenuScene
     director.run(MainMenuScene())
