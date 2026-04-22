@@ -66,20 +66,25 @@ def apply_settings(settings):
 class SettingsButton(cocos.text.Label):
     def __init__(self, text, callback, x_pos, y_pos):
         super(SettingsButton, self).__init__(text,
-                                              font_name='Arial',
+                                              font_name='SimHei',
                                               font_size=28,
-                                              color=define.WHITE)
+                                              color=define.WHITE,
+                                              anchor_x='center',
+                                              anchor_y='center')
         self.callback = callback
         self.normal_color = define.WHITE
         self.hover_color = define.GOLD
         self.position = (x_pos, y_pos)
+        
+        self.width = self.element.content_width + 40
+        self.height = 45
 
 
-class SettingsLayer(cocos.layer.ColorLayer):
+class SettingsLayer(cocos.layer.Layer):
     is_event_handler = True
     
     def __init__(self):
-        super(SettingsLayer, self).__init__(0, 0, 0, 255)
+        super(SettingsLayer, self).__init__()
         
         window_size = director.get_window_size()
         center_x = window_size[0] / 2
@@ -87,20 +92,24 @@ class SettingsLayer(cocos.layer.ColorLayer):
         
         self.settings = load_settings()
         
-        title = cocos.text.Label('Settings',
-                                 font_name='Arial',
-                                 font_size=56,
-                                 color=define.GOLD)
+        title = cocos.text.Label('游戏设置',
+                                   font_name='SimHei',
+                                   font_size=56,
+                                   color=define.GOLD,
+                                   anchor_x='center',
+                                   anchor_y='center')
         title.position = (center_x, center_y + 220)
         self.add(title, z=1)
         
         self.buttons = []
         
-        resolution_label = cocos.text.Label('Resolution:',
-                                            font_name='Arial',
+        resolution_label = cocos.text.Label('分辨率:',
+                                            font_name='SimHei',
                                             font_size=24,
-                                            color=define.WHITE)
-        resolution_label.position = (center_x - 200, center_y + 120)
+                                            color=define.WHITE,
+                                            anchor_x='right',
+                                            anchor_y='center')
+        resolution_label.position = (center_x - 100, center_y + 120)
         self.add(resolution_label, z=1)
         
         self.resolution_idx = 0
@@ -113,24 +122,27 @@ class SettingsLayer(cocos.layer.ColorLayer):
             '{}x{}'.format(*RESOLUTIONS[self.resolution_idx]),
             font_name='Arial',
             font_size=24,
-            color=define.CYAN
-        )
-        self.resolution_label.position = (center_x - 180, center_y + 120)
+            color=define.CYAN,
+            anchor_x='center',
+            anchor_y='center')
+        self.resolution_label.position = (center_x + 50, center_y + 120)
         self.add(self.resolution_label, z=1)
         
-        res_left_btn = SettingsButton('<', self.on_res_left, center_x - 250, center_y + 120)
+        res_left_btn = SettingsButton('<', self.on_res_left, center_x - 180, center_y + 120)
         self.add(res_left_btn, z=1)
         self.buttons.append(res_left_btn)
         
-        res_right_btn = SettingsButton('>', self.on_res_right, center_x + 50, center_y + 120)
+        res_right_btn = SettingsButton('>', self.on_res_right, center_x + 180, center_y + 120)
         self.add(res_right_btn, z=1)
         self.buttons.append(res_right_btn)
         
-        difficulty_label = cocos.text.Label('Difficulty:',
-                                            font_name='Arial',
-                                            font_size=24,
-                                            color=define.WHITE)
-        difficulty_label.position = (center_x - 200, center_y + 60)
+        difficulty_label = cocos.text.Label('难度:',
+                                           font_name='SimHei',
+                                           font_size=24,
+                                           color=define.WHITE,
+                                           anchor_x='right',
+                                           anchor_y='center')
+        difficulty_label.position = (center_x - 100, center_y + 60)
         self.add(difficulty_label, z=1)
         
         self.difficulty_idx = 0
@@ -139,38 +151,50 @@ class SettingsLayer(cocos.layer.ColorLayer):
                 self.difficulty_idx = i
                 break
         
-        difficulty_names = ['Easy', 'Normal', 'Hard']
+        difficulty_names = ['简单', '普通', '困难']
         self.difficulty_label = cocos.text.Label(
             difficulty_names[self.difficulty_idx],
-            font_name='Arial',
+            font_name='SimHei',
             font_size=24,
-            color=define.CYAN
-        )
-        self.difficulty_label.position = (center_x - 180, center_y + 60)
+            color=define.CYAN,
+            anchor_x='center',
+            anchor_y='center')
+        self.difficulty_label.position = (center_x + 50, center_y + 60)
         self.add(self.difficulty_label, z=1)
         
-        diff_left_btn = SettingsButton('<', self.on_diff_left, center_x - 250, center_y + 60)
+        diff_left_btn = SettingsButton('<', self.on_diff_left, center_x - 180, center_y + 60)
         self.add(diff_left_btn, z=1)
         self.buttons.append(diff_left_btn)
         
-        diff_right_btn = SettingsButton('>', self.on_diff_right, center_x + 50, center_y + 60)
+        diff_right_btn = SettingsButton('>', self.on_diff_right, center_x + 180, center_y + 60)
         self.add(diff_right_btn, z=1)
         self.buttons.append(diff_right_btn)
         
-        save_btn = SettingsButton('Save Settings', self.on_save, center_x, center_y - 40)
+        save_btn = SettingsButton('保存设置', self.on_save, center_x, center_y - 40)
         self.add(save_btn, z=1)
         self.buttons.append(save_btn)
         
-        back_btn = SettingsButton('Back to Menu', self.on_back, center_x, center_y - 100)
+        back_btn = SettingsButton('返回主菜单', self.on_back, center_x, center_y - 100)
         self.add(back_btn, z=1)
         self.buttons.append(back_btn)
         
         self.status_label = cocos.text.Label('',
-                                             font_name='Arial',
+                                             font_name='SimHei',
                                              font_size=20,
-                                             color=define.LIME)
+                                             color=define.LIME,
+                                             anchor_x='center',
+                                             anchor_y='center')
         self.status_label.position = (center_x, center_y - 170)
         self.add(self.status_label, z=1)
+        
+        hint = cocos.text.Label('按 ESC 返回主菜单',
+                               font_name='SimHei',
+                               font_size=16,
+                               color=define.LIGHT_GRAY,
+                               anchor_x='center',
+                               anchor_y='center')
+        hint.position = (center_x, 60)
+        self.add(hint, z=1)
     
     def on_mouse_motion(self, x, y, dx, dy):
         for btn in self.buttons:
@@ -184,13 +208,15 @@ class SettingsLayer(cocos.layer.ColorLayer):
             if self.is_inside_button(x, y, btn):
                 btn.callback()
     
+    def on_key_press(self, key, modifiers):
+        if key == 65307:
+            self.on_back()
+    
     def is_inside_button(self, x, y, btn):
-        btn_width = len(btn.element.text) * 14
-        btn_height = 36
-        btn_x = btn.x - btn_width / 2
-        btn_y = btn.y - btn_height / 2
-        return (btn_x <= x <= btn_x + btn_width and
-                btn_y <= y <= btn_y + btn_height)
+        btn_x = btn.x - btn.width / 2
+        btn_y = btn.y - btn.height / 2
+        return (btn_x <= x <= btn_x + btn.width and
+                btn_y <= y <= btn_y + btn.height)
     
     def on_res_left(self):
         self.resolution_idx = (self.resolution_idx - 1) % len(RESOLUTIONS)
@@ -207,21 +233,21 @@ class SettingsLayer(cocos.layer.ColorLayer):
     def on_diff_left(self):
         self.difficulty_idx = (self.difficulty_idx - 1) % len(DIFFICULTIES)
         self.settings['difficulty'] = DIFFICULTIES[self.difficulty_idx]
-        difficulty_names = ['Easy', 'Normal', 'Hard']
+        difficulty_names = ['简单', '普通', '困难']
         self.difficulty_label.element.text = difficulty_names[self.difficulty_idx]
         self.status_label.element.text = ''
     
     def on_diff_right(self):
         self.difficulty_idx = (self.difficulty_idx + 1) % len(DIFFICULTIES)
         self.settings['difficulty'] = DIFFICULTIES[self.difficulty_idx]
-        difficulty_names = ['Easy', 'Normal', 'Hard']
+        difficulty_names = ['简单', '普通', '困难']
         self.difficulty_label.element.text = difficulty_names[self.difficulty_idx]
         self.status_label.element.text = ''
     
     def on_save(self):
         save_settings(self.settings)
         apply_settings(self.settings)
-        self.status_label.element.text = 'Settings saved! Restart to apply resolution.'
+        self.status_label.element.text = '设置已保存！重启游戏以应用分辨率。'
     
     def on_back(self):
         from menu import MainMenuScene
